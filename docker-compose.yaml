@@ -1,0 +1,16 @@
+
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8017:8017"
+    environment:
+      - PYTHONUNBUFFERED=1
+    env_file:
+      - .env
+    volumes:
+      - ./accounts_key.json:/app/accounts_key.json 
+    restart: unless-stopped
